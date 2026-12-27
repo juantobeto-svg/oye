@@ -1,0 +1,44 @@
+name: Compilar app
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Generar proyecto de Xcode
+        run: |
+          brew install xcodegen
+          xcodegen generate
+
+      - name: Compilar sin firma
+        run: |
+          set -o pipefail
+          xcodebuild build \
+            -project Oye.xcodeproj -scheme Oye -configuration Release \
+            -destination 'generic/platform=iOS' -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO | tee build.log
+
+      - name: Mostrar errores
+        if: failure()
+        run: grep -E "error:" build.log | sort -u || true
+
+      - name: Crear IPA
+        run: |
+          mkdir Payload
+          cp -R build/Build/Products/Release-iphoneos/Oye.app Payload/
+          zip -qr Oye.ipa Payload
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Oye-ipa
+          path: Oye.ipa
+          if-no-files-found: error
