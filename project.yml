@@ -1,0 +1,36 @@
+name: Oye
+options:
+  bundleIdPrefix: com.personal
+  deploymentTarget:
+    iOS: "18.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    TARGETED_DEVICE_FAMILY: "1"
+targets:
+  Oye:
+    type: application
+    platform: iOS
+    scheme: {}
+    sources:
+      - path: Sources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.personal.oye
+    info:
+      path: Generated/Info.plist
+      properties:
+        CFBundleDisplayName: Oye
+        CFBundleDevelopmentRegion: es
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        NSMicrophoneUsageDescription: Para escuchar lo que le pides al asistente.
+        NSSpeechRecognitionUsageDescription: Para convertir tu voz en texto.
+        NSAppleMusicUsageDescription: Para poner música y guardar canciones en tus playlists.
+        NSRemindersFullAccessUsageDescription: Para crear los recordatorios que pidas.
